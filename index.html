@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ApplyWise Career Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">
+          <span class="brand-mark">AW</span>
+          <span>ApplyWise Career Hub</span>
+        </div>
+        <div class="nav-links">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#jobs">Jobs</a>
+          <a href="#prep">Interview Prep</a>
+          <a href="#guide">Guide</a>
+        </div>
+      </nav>
+
+      <section class="hero-content">
+        <div>
+          <p class="eyebrow">Job search tracker and career planner</p>
+          <h1>Track better jobs, score your fit, and prepare smarter.</h1>
+          <p class="hero-copy">
+            A clean job application dashboard inspired by modern career operations workflows. Add roles, evaluate fit, plan follow-ups, and keep your job search organized in one place.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#jobs">Start tracking jobs</a>
+            <a class="button secondary" href="#guide">How to use</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <p class="card-label">Today&apos;s focus</p>
+          <h2 id="focusScore">0%</h2>
+          <p id="focusMessage">Add jobs to build your search pipeline.</p>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="dashboard" class="section dashboard-grid">
+        <article class="metric-card">
+          <span>Total Jobs</span>
+          <strong id="totalJobs">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Saved</span>
+          <strong id="savedJobs">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Applied</span>
+          <strong id="appliedJobs">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Interviewing</span>
+          <strong id="interviewJobs">0</strong>
+        </article>
+      </section>
+
+      <section id="jobs" class="section split-layout">
+        <aside class="panel form-panel">
+          <div class="section-heading compact">
+            <p class="eyebrow">Add a role</p>
+            <h2>Job details</h2>
+          </div>
+
+          <form id="jobForm">
+            <label>
+              Job title
+              <input id="jobTitle" type="text" placeholder="Frontend Developer" required />
+            </label>
+            <label>
+              Company
+              <input id="company" type="text" placeholder="Example Tech" required />
+            </label>
+            <label>
+              Location
+              <input id="location" type="text" placeholder="Remote, New York, Dallas" required />
+            </label>
+            <label>
+              Job link
+              <input id="jobLink" type="url" placeholder="https://company.com/careers/job" />
+            </label>
+            <div class="two-columns">
+              <label>
+                Status
+                <select id="status">
+                  <option>Saved</option>
+                  <option>Applied</option>
+                  <option>Interviewing</option>
+                  <option>Offer</option>
+                  <option>Rejected</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select id="priority">
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Required skills
+              <input id="skills" type="text" placeholder="React, JavaScript, CSS" required />
+            </label>
+            <label>
+              Notes
+              <textarea id="notes" rows="4" placeholder="Why this role is interesting, recruiter notes, salary details"></textarea>
+            </label>
+            <button class="button primary full" type="submit">Add job</button>
+          </form>
+        </aside>
+
+        <section class="panel jobs-panel">
+          <div class="section-heading with-actions">
+            <div>
+              <p class="eyebrow">Pipeline</p>
+              <h2>Your job tracker</h2>
+            </div>
+            <div class="tools">
+              <button id="exportBtn" class="button small">Export</button>
+              <button id="resetBtn" class="button small danger">Reset demo</button>
+            </div>
+          </div>
+
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search company, job, skill, location" />
+            <select id="statusFilter">
+              <option value="All">All statuses</option>
+              <option>Saved</option>
+              <option>Applied</option>
+              <option>Interviewing</option>
+              <option>Offer</option>
+              <option>Rejected</option>
+            </select>
+            <select id="sortSelect">
+              <option value="score">Sort by fit score</option>
+              <option value="recent">Sort by newest</option>
+              <option value="priority">Sort by priority</option>
+            </select>
+          </div>
+
+          <div id="jobList" class="job-list"></div>
+        </section>
+      </section>
+
+      <section id="prep" class="section prep-grid">
+        <article class="panel prep-card">
+          <p class="eyebrow">Resume checklist</p>
+          <h2>Before you apply</h2>
+          <ul class="checklist">
+            <li>Match your resume summary to the role title.</li>
+            <li>Add 3 to 5 keywords from the job description.</li>
+            <li>Use numbers for project impact when possible.</li>
+            <li>Save a separate resume version for each serious application.</li>
+          </ul>
+        </article>
+        <article class="panel prep-card">
+          <p class="eyebrow">Interview prep</p>
+          <h2>Story bank</h2>
+          <div id="storyCards" class="story-list"></div>
+        </article>
+        <article class="panel prep-card">
+          <p class="eyebrow">Follow-up plan</p>
+          <h2>Simple schedule</h2>
+          <ol class="timeline">
+            <li><strong>Day 0:</strong> Apply and save job link.</li>
+            <li><strong>Day 3:</strong> Connect with recruiter or hiring manager.</li>
+            <li><strong>Day 7:</strong> Send polite follow-up.</li>
+            <li><strong>Day 14:</strong> Move on unless they respond.</li>
+          </ol>
+        </article>
+      </section>
+
+      <section id="guide" class="section panel guide">
+        <p class="eyebrow">How to use</p>
+        <h2>Use this as your job search dashboard</h2>
+        <p>
+          Add each role before you apply. The app gives a fit score based on skill match, priority, and status. Use the notes field to save recruiter names, salary information, interview dates, and next steps.
+        </p>
+        <div class="guide-grid">
+          <div>
+            <h3>1. Save roles</h3>
+            <p>Collect job links from LinkedIn, company career pages, Handshake, Indeed, or referrals.</p>
+          </div>
+          <div>
+            <h3>2. Score your fit</h3>
+            <p>Use the score as a quick signal. Higher scores usually mean better skill alignment.</p>
+          </div>
+          <div>
+            <h3>3. Follow up</h3>
+            <p>Track applied jobs and keep interviews organized so nothing is missed.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>ApplyWise Career Hub · Built for simple, organized job searching</p>
+    </footer>
+
+    <template id="jobTemplate">
+      <article class="job-card">
+        <div class="job-topline">
+          <div>
+            <h3 class="job-title"></h3>
+            <p class="job-company"></p>
+          </div>
+          <span class="score-pill"></span>
+        </div>
+        <div class="meta-row"></div>
+        <p class="job-notes"></p>
+        <div class="skill-tags"></div>
+        <div class="job-actions">
+          <select class="status-control">
+            <option>Saved</option>
+            <option>Applied</option>
+            <option>Interviewing</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+          </select>
+          <a class="button small job-link" target="_blank" rel="noreferrer">Open link</a>
+          <button class="button small delete-btn">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
